@@ -1,0 +1,131 @@
+V3.6 — Pantalla completa del juego
+El botón amplía el marco del juego y oculta el encabezado y pie.
+Se conserva la proporción 16:9 del escenario; si no coincide con la pantalla,
+se muestran bandas sin recortar ni deformar el paisaje. En iPhone, si Safari
+no admite fullscreen de elementos, se utiliza la vista ampliada dentro del
+navegador. La flecha de salida restaura la distribución anterior.
+
+SHEPHERD'S JOURNEY · VERSIÓN 3.5
+Nivel 01: La granja al amanecer
+
+CÓMO JUGAR
+Extrae el ZIP y abre Shepherds-Journey/index.html. También se entrega un HTML
+independiente con todos los recursos gráficos y sonoros integrados. No necesitas
+instalar dependencias ni tener internet. Si el navegador restringe archivos locales,
+usa Live Server. Pulsa Comenzar viaje para activar el audio.
+
+CONTROLES
+Carrera automática a la derecha. ESPACIO o ↑: saltar. ↓ mantenido: agacharse.
+F: ladrar. ESC: pausa. Botones táctiles en pantalla.
+
+NOVEDADES DE LA V3.5 (sonido de huellas doradas)
+- Se corrigió el recurso de audio silencioso de la moneda. Se extrajo un
+  único efecto de Moneda.mp4 (0.866–1.203 s), en WAV PCM mono, con nivel
+  ajustado y fundidos breves. El evento de recolección y los controles
+  de volumen se conservan. Los demás audios no se modificaron.
+- Sin cambios de jugabilidad, diseño, controles táctiles ni adaptación móvil.
+- 19/19 pruebas automatizadas. En Chromium con pantalla táctil de 414x896,
+  se comprobó una recolección real en el motor y su señal sonora (RMS 0.227),
+  música simultánea, volumen y reanudación. Falta Safari/iPhone físico.
+
+NOVEDADES DE LA V3.4 (compatibilidad de pantallas)
+- Escenario completo en su proporción original 16:9, sin recortar ni deformar.
+- En vertical, HUD y avisos sobre la escena; mandos táctiles debajo. Se ven
+  las vidas, cultivo, monedas, puntuación, progreso y resistencia del oso.
+- En horizontal se adapta al ancho y a la altura disponible. Márgenes seguros
+  para la muesca y la barra de inicio, con viewport-fit=cover y safe-area-inset.
+- Menús y ajustes accesibles incluso en pantallas bajas, con desplazamiento
+  interno si es necesario. Vista ampliada como alternativa cuando Safari
+  no permite pantalla completa de elementos HTML (no oculta sus barras).
+- Se conservan gráficos, audio, motor de juego, dificultad y controles de V3.3.
+- Pruebas: 18/18 de lógica/audio; en Chromium se verificaron 10 tamaños de
+  pantalla, incluidos 414x896, 896x414 y 896x320 con márgenes simulados;
+  cambio de orientación, HUD, escena, mandos y multitáctil. Menús, pausa
+  y volumen también comprobados en los tres tamaños de iPhone y 320x568.
+  No se ha probado en Safari/iPhone físico: la emulación no lo sustituye.
+- Para iPhone 11 se recomienda jugar en horizontal, desde GitHub Pages;
+  en vertical se muestra también todo el escenario, a menor escala.
+
+NOVEDADES DE LA V3.3 (corrección de sonido)
+- Reproducción directa mediante AudioBuffer, sin conectar elementos multimedia
+  a Web Audio, para evitar el silenciamiento por restricciones del navegador.
+- Respaldo con Audio nativo si falla la decodificación. Se mantiene el control
+  de volumen general, música y efectos y todos los sonidos originales.
+- Los nueve MP3 se incluyen sin cambios de calidad dentro de assets/audio/sonidos.js
+  (base64). Así se pueden abrir también como archivos locales, sin servidor ni
+  duplicar los audios.
+- Si los volúmenes se guardaron en cero, usa Ajustes > Restablecer volumen.
+  La música comienza al pulsar Comenzar viaje.
+
+NOVEDADES DE LA V3.2
+- Efecto original Moneda.mp4: un único golpe breve, recortado y ajustado.
+  Suena al recoger cada huella dorada, con hasta cuatro voces independientes.
+- Ajustes de volumen general, música y efectos, también accesibles desde pausa.
+  Valores iniciales/restablecimiento: 80%, 60%, 85%. Se conserva el volumen de
+  música y efectos previamente guardado. Se guardan los tres niveles de volumen.
+  Los audios usan ganancia Web Audio cuando está disponible, con respaldo nativo.
+- Se mantienen los controles táctiles de V3.1, sin selección de texto ni gestos
+  nativos, y todas las físicas, niveles, personajes y gráficos anteriores.
+
+NOVEDADES DE LA V3.0
+- Se amplió el encuadre durante el combate y se duplicó aproximadamente la
+  distancia del oso. Cada ataque cuenta con 1,9 s de advertencia antes de su
+  animación de lanzamiento, más el tiempo de viaje hasta el pastor.
+- Jabalíes, aves y otros obstáculos conservan su animación y desplazamiento
+  al ser superados; se retiran únicamente fuera del encuadre. Los lobos y el
+  oso huyen de forma visible y natural.
+- La entrada del oso incluye rugido, polvo, oscurecimiento gradual, viñeta
+  y temblor breve. Los golpes y lanzamientos tienen partículas y sonidos.
+- Los ocho audios originales aportados por Ismael están integrados: música del campo,
+  música de batalla, ladrido, salto, lobo, jabalí, buitre y oso. Los efectos
+  se recortaron para eliminar silencios de grabación y se ajustó el volumen.
+  La música normal se repite si es necesario; hay fundido al comenzar el
+  combate y al terminarlo. Baja la intensidad cuando el oso está agotado.
+- Ajustes independientes de volumen musical y efectos, pausa de audio y opción
+  de reducir los temblores. Los efectos complementarios son sintetizados.
+- Se conservan los personajes, ilustraciones, capas parallax, menú y mecánicas
+  de V2.0. No se añadieron movimientos o ataques distintos a los acordados.
+
+QUÉ HACE CADA ELEMENTO
+Saltar: cercas, troncos, heno, rocas, zanjas, puentes rotos, jabalíes y heno rodante.
+Agacharse: ramas, barreras y aves a baja altura. Ladrar: ahuyenta a los lobos.
+El barro ralentiza; carretas y molinos son decoración. Las huellas suman puntos.
+Tres vidas y protección de cultivos: perder todas las vidas o cultivos termina el viaje.
+
+JEFE FINAL
+El oso persigue al pastor desde atrás. El rugido anuncia el ataque. Espera la
+señal de acción: salta sobre el golpe sísmico y el tronco rodante; mantén ↓
+ante el tronco aéreo. Tras tres ataques se agota; pulsa F cuando se indique.
+Tres ladridos efectivos reducen toda su resistencia. Si falla la oportunidad,
+se repite la secuencia. El oso huye antes de completar el nivel.
+
+ARCHIVOS
+index.html: estructura y menús. style.css: presentación. data.js: recursos.
+engine.js: físicas, colisiones y estados. game.js: Canvas e interfaz.
+audio.js: música, fundidos, efectos y volumen. assets/: gráficos y audios.
+tests/: pruebas automatizadas (node --test tests/*.test.cjs).
+
+VERIFICACIÓN Y LÍMITES
+V3.3: 18 pruebas automatizadas (12 de lógica y 6 de audio). En Chromium se
+comprobó la señal de audio real, recolección, volumen, pausa y reanudación,
+además de decodificar los nueve audios. La prueba se hizo con el HTML cargado
+en memoria; la navegación local está bloqueada en el entorno. Falta comprobar
+el funcionamiento en Safari/iPhone y dispositivos físicos.
+
+Verificación anterior V3.0: 12 pruebas de lógica superadas. Simulación de recorrido completo en unos 240 s
+con 3 vidas, 100% de cultivos y tres ladridos efectivos contra el oso. En Chromium
+se verificaron los controles, reproducción de música, cambio de canción, pausa,
+volumen y ladrido en combate. Quedan pruebas humanas de dificultad y mezcla
+sonora en dispositivos reales. Se mantienen las pequeñas variaciones de los
+sprites generados y el efecto de ladrido hacia atrás sin giro específico de cabeza.
+
+PUBLICACIÓN EN GITHUB PAGES
+Antes de publicar, confirma los permisos y créditos de las grabaciones musicales
+y efectos de terceros. Los audios proporcionados se incluyen para prueba local;
+no se ha verificado su licencia de redistribución. Una vez verificada, conserva
+la ruta Shepherds-Journey/ al reemplazar los archivos de la versión anterior.
+Alternativa rápida: renombra Shepherds-Journey-v3.6.html como index.html y
+reemplaza Shepherds-Journey/index.html. Los archivos antiguos no se usan en
+esa edición autocontenida. No se ha modificado el repositorio desde este chat.
+
+Concepto y dirección artística: Ismael. Prototipo asistido por ChatGPT.
